@@ -44,11 +44,11 @@ abstract class PrivateKey
     }
 
     /**
-     * Get the private key as a PrivateKeyInfo type.
+     * Get the private key as a OneAsymmetricKey type.
      */
-    public function privateKeyInfo(): PrivateKeyInfo
+    public function privateKeyInfo(): OneAsymmetricKey
     {
-        return PrivateKeyInfo::fromPrivateKey($this);
+        return OneAsymmetricKey::fromPrivateKey($this);
     }
 
     /**
@@ -66,7 +66,7 @@ abstract class PrivateKey
             case PEM::TYPE_EC_PRIVATE_KEY:
                 return EC\ECPrivateKey::fromDER($pem->data());
             case PEM::TYPE_PRIVATE_KEY:
-                return PrivateKeyInfo::fromDER($pem->data())->privateKey();
+                return OneAsymmetricKey::fromDER($pem->data())->privateKey();
         }
         throw new \UnexpectedValueException(
             'PEM type ' . $pem->type() . ' is not a valid private key.');

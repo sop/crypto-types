@@ -6,7 +6,7 @@ namespace Sop\CryptoTypes\AlgorithmIdentifier\Signature;
 
 use Sop\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
 use Sop\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifierFactory;
-use Sop\CryptoTypes\AlgorithmIdentifier\Feature\AsymmetricCryptoAlgorithmIdentifier;
+use Sop\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
 use Sop\CryptoTypes\AlgorithmIdentifier\Feature\HashAlgorithmIdentifier;
 use Sop\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
 
@@ -50,13 +50,13 @@ abstract class SignatureAlgorithmIdentifierFactory
      * Get signature algorithm identifier of given asymmetric cryptographic type
      * utilizing given hash algorithm.
      *
-     * @param AsymmetricCryptoAlgorithmIdentifier $crypto_algo Cryptographic algorithm identifier, eg. RSA or EC
+     * @param AlgorithmIdentifierType             $crypto_algo Cryptographic algorithm identifier, eg. RSA or EC
      * @param HashAlgorithmIdentifier             $hash_algo   Hash algorithm identifier
      *
      * @throws \UnexpectedValueException
      */
     public static function algoForAsymmetricCrypto(
-        AsymmetricCryptoAlgorithmIdentifier $crypto_algo,
+        AlgorithmIdentifierType $crypto_algo,
         HashAlgorithmIdentifier $hash_algo): SignatureAlgorithmIdentifier
     {
         switch ($crypto_algo->oid()) {
